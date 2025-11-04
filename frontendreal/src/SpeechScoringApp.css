@@ -1,0 +1,866 @@
+/* SpeechScoringApp.css - Corrected and Refined */
+
+/* Base Styles */
+.speech-app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Added for full height background coverage on smaller screens */
+  box-sizing: border-box;
+}
+
+.app-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 900px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  /* Ensure content doesn't overflow container padding */
+  box-sizing: border-box;
+}
+
+/* Header Styles */
+.app-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.logo-icon {
+  padding: 16px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  color: white;
+  /* Consistent icon sizing if using SVG or font icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  /* Standard cross-browser text fill properties */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent; /* Fallback for browsers not supporting -webkit-text-fill-color */
+  margin: 0;
+}
+
+.app-subtitle {
+  color: #6b7280;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.status-container {
+  display: flex;
+  justify-content: center;
+  /* Added top margin for separation from subtitle */
+  margin-top: 16px;
+}
+
+/* Status Badges */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid;
+  /* Added transition for smoother state changes */
+  transition: all 0.2s ease-in-out;
+}
+
+.status-connected {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.status-disconnected {
+  background: linear-gradient(135deg, #fed7aa, #fdba74);
+  color: #9a3412;
+  border-color: #fdba74;
+}
+
+.status-checking {
+  background: #f3f4f6;
+  color: #6b7280;
+  border-color: #e5e7eb;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Warning Banner */
+.warning-banner {
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+  border: 2px solid #fdba74;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  /* Consistent box-sizing */
+  box-sizing: border-box;
+}
+
+.warning-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.warning-content svg {
+  color: #ea580c;
+  flex-shrink: 0;
+  margin-top: 2px;
+  /* Ensure icon size is consistent, if needed */
+  width: 24px; /* Example size */
+  height: 24px; /* Example size */
+}
+
+.warning-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #9a3412;
+  margin: 0 0 8px 0;
+}
+
+.warning-description {
+  color: #92400e;
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+}
+
+.retry-button {
+  background: #ea580c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  /* Added outline for accessibility */
+  outline: none;
+}
+
+.retry-button:hover {
+  background: #c2410c;
+  transform: translateY(-1px);
+}
+
+.retry-button:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid #c2410c;
+  outline-offset: 2px;
+}
+
+
+/* Controls Grid */
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 1.125rem;
+}
+
+.control-description {
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Form Elements */
+.category-select {
+  width: 100%;
+  padding: 12px 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: white;
+  transition: all 0.2s ease;
+  /* Added outline: none to prevent default focus styles, but added focus-visible */
+  outline: none;
+  /* Consistent box-sizing for form elements */
+  box-sizing: border-box;
+  /* Added appearance for consistent cross-browser styling of select */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%234B5563" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 1em;
+  padding-right: 32px; /* Make space for the custom arrow */
+}
+
+.category-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.category-select:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.navigation-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  outline: none; /* Removed default outline */
+}
+
+.nav-button:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid;
+  outline-offset: 2px;
+  /* Dynamic outline color based on button type */
+  outline-color: var(--button-focus-color, #2563eb);
+}
+
+.next-button {
+  background: #3b82f6;
+  color: white;
+  --button-focus-color: #2563eb; /* Custom property for focus color */
+}
+
+.next-button:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.random-button {
+  background: #8b5cf6;
+  color: white;
+  --button-focus-color: #7c3aed; /* Custom property for focus color */
+}
+
+.random-button:hover {
+  background: #7c3aed;
+  transform: translateY(-1px);
+}
+
+/* Sentence Card */
+.sentence-card {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 2px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-sizing: border-box; /* Consistent box-sizing */
+}
+
+.sentence-title {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.125rem;
+}
+
+.sentence-text {
+  color: #374151;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  /* Added word-wrap for long sentences on smaller screens */
+  word-wrap: break-word;
+}
+
+/* Recording Section */
+.recording-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.recording-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.record-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  outline: none; /* Removed default outline */
+}
+
+.record-button:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid;
+  outline-offset: 2px;
+  /* Dynamic outline color based on button type */
+  outline-color: var(--button-focus-color, #dc2626);
+}
+
+.start-recording {
+  background: #ef4444;
+  color: white;
+  --button-focus-color: #dc2626;
+}
+
+.start-recording:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(239, 68, 68, 0.3);
+}
+
+.stop-recording {
+  background: #4b5563;
+  color: white;
+  --button-focus-color: #374151;
+}
+
+.stop-recording:hover {
+  background: #374151;
+  transform: translateY(-2px);
+}
+
+.recording-timer {
+  text-align: center;
+}
+
+.timer-display {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ef4444;
+  animation: pulse 1s infinite;
+}
+
+.timer-label {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+/* Divider */
+.divider-section {
+  position: relative;
+  margin: 24px 0;
+}
+
+.divider-line {
+  height: 1px;
+  background: #d1d5db;
+  width: 100%; /* Ensure line spans full width */
+}
+
+.divider-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 0 16px;
+  color: #6b7280;
+  font-size: 0.875rem;
+  /* Ensure text is above the line */
+  z-index: 1;
+}
+
+/* Upload Section */
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.upload-label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 1.125rem;
+}
+
+.file-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: white;
+  transition: all 0.2s ease;
+  outline: none; /* Removed default outline */
+  box-sizing: border-box; /* Consistent box-sizing */
+}
+
+.file-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.file-input:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Loading State */
+.loading-state {
+  background: #eff6ff;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  box-sizing: border-box; /* Consistent box-sizing */
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #dbeafe;
+  border-left: 4px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-message {
+  color: #374151;
+  font-weight: 500;
+  font-size: 1.125rem;
+  margin: 0 0 8px 0;
+}
+
+.loading-demo {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Error State */
+.error-state {
+  background: #fef2f2;
+  border: 2px solid #fecaca;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  box-sizing: border-box; /* Consistent box-sizing */
+}
+
+.error-icon {
+  color: #dc2626;
+  margin: 0 auto 16px;
+  /* Ensure icon size is consistent, if needed */
+  width: 32px; /* Example size */
+  height: 32px; /* Example size */
+}
+
+.error-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #dc2626;
+  margin: 0 0 12px 0;
+}
+
+.error-description {
+  color: #991b1b;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.error-retry-button {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none; /* Removed default outline */
+}
+
+.error-retry-button:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.error-retry-button:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid #b91c1c;
+  outline-offset: 2px;
+}
+
+/* Results Section */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.results-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #374151;
+  margin: 0;
+}
+
+.demo-badge {
+  background: #fed7aa;
+  color: #9a3412;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Score Display */
+.score-display {
+  padding: 32px;
+  border-radius: 16px;
+  border: 2px solid;
+  text-align: center;
+  box-sizing: border-box; /* Consistent box-sizing */
+}
+
+.score-bg-high {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border-color: #bbf7d0;
+}
+
+.score-bg-medium {
+  background: linear-gradient(135deg, #fefce8, #fef9c3);
+  border-color: #fef08a;
+}
+
+.score-bg-low {
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  border-color: #fecaca;
+}
+
+.score-value {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.score-high { color: #16a34a; }
+.score-medium { color: #d97706; }
+.score-low { color: #dc2626; }
+
+.score-stats {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+/* Word Lists */
+.word-lists-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.word-list {
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid;
+  box-sizing: border-box; /* Consistent box-sizing */
+}
+
+.correct-words {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.wrong-words {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.word-list-title {
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.125rem;
+}
+
+.correct-words .word-list-title {
+  color: #166534;
+}
+
+.wrong-words .word-list-title {
+  color: #991b1b;
+}
+
+.words-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 4px; /* Added padding to ensure scrollbar doesn't cut off words */
+  /* Added consistent box-sizing */
+  box-sizing: border-box;
+}
+
+/* Word Bubbles */
+.word-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  outline: none; /* Removed default outline */
+}
+
+.word-bubble:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.word-bubble:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid rgba(59, 130, 246, 0.5); /* A softer focus outline */
+  outline-offset: 2px;
+}
+
+.correct-word {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.wrong-word {
+  background: #fecaca;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.word-bubble.speaking {
+  animation: speaking-pulse 0.5s ease-in-out forwards; /* Added forwards to keep end state */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+@keyframes speaking-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.volume-icon {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  /* Ensure icon size is consistent */
+  width: 1em; /* Example, relative to font-size */
+  height: 1em; /* Example, relative to font-size */
+}
+
+.word-bubble:hover .volume-icon {
+  opacity: 1;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  outline: none; /* Removed default outline */
+}
+
+.action-button:focus-visible { /* For better accessibility with keyboard navigation */
+  outline: 2px solid;
+  outline-offset: 2px;
+  /* Dynamic outline color based on button type */
+  outline-color: var(--button-focus-color, #2563eb);
+}
+
+.next-action {
+  background: #3b82f6;
+  color: white;
+  --button-focus-color: #2563eb;
+}
+
+.next-action:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(59, 130, 246, 0.3);
+}
+
+.retry-action {
+  background: #6b7280;
+  color: white;
+  --button-focus-color: #4b5563;
+}
+
+.retry-action:hover {
+  background: #4b5563;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 20px;
+    border-radius: 20px;
+    margin: 10px; /* Added margin to prevent app-container from touching screen edges */
+  }
+
+  .controls-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .word-lists-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .score-value {
+    font-size: 2.5rem;
+  }
+
+  .app-header {
+    margin-bottom: 24px; /* Slightly reduce header margin */
+  }
+
+  .app-subtitle {
+    font-size: 1rem; /* Slightly smaller subtitle */
+  }
+
+  .logo-icon {
+    padding: 12px; /* Smaller padding for logo on small screens */
+    border-radius: 16px;
+  }
+
+  .recording-controls {
+    flex-direction: column; /* Stack record/stop buttons vertically */
+  }
+
+  .record-button {
+    width: 100%; /* Make record buttons full width */
+  }
+}
+
+/* Scrollbar Styling */
+.words-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.words-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.words-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.words-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Firefox scrollbar support */
+.words-container {
+  scrollbar-width: thin; /* "auto" or "thin" */
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05); /* thumb color track color */
+}

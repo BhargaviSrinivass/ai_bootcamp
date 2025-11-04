@@ -1,0 +1,53 @@
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# === Virtual environments ===
+venv/
+env/
+.venv/
+
+# === Data / Datasets ===
+data/
+*.flac
+*.wav
+*.mp3
+*.m4a
+*.csv
+*.jsonl
+
+# === Checkpoints / Models / Outputs ===
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.h5
+outputs/
+runs/
+checkpoints/
+
+# === System / IDE files ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+*.bak
+
+# === Temporary / Cache ===
+*.tmp
+*.temp
+cache/
+tmp/
+logs/
+
+# === Jupyter Notebook Checkpoints (if any) ===
+.ipynb_checkpoints/
+
+# === Other ===
+structure.txt
+finetuned_whisper/model.safetensors
